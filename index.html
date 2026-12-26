@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shorouk — timeless clothing inspired by the first light of day. Discover effortless silhouettes, natural fabrics, and considered essentials." />
+  <title>Shorouk — Dressed in the First Light</title>
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>
+    .preloader { display: none; }
+    .reveal, .hero-stagger, .hero-title .word { opacity: 1 !important; transform: none !important; }
+    .lookbook-rail { height: auto; }
+    .rail-sticky { position: static; height: auto; }
+    .rail-track { overflow-x: auto; }
+  </style></noscript>
+</head>
+<body>
+  <!-- Entry sequence: split-door preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-door preloader-door--left"></div>
+    <div class="preloader-door preloader-door--right"></div>
+    <div class="preloader-center">
+      <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 20h32"/><path d="M10 20a10 10 0 0 1 20 0"/><path d="M20 3v3M9.5 7.5l2.1 2.1M30.5 7.5l-2.1 2.1"/></svg>
+      <span class="preloader-word">SHOROUK</span>
+      <div class="preloader-track"><span class="preloader-bar" id="preloaderBar"></span></div>
+    </div>
+  </div>
+
+  <!-- Atmospheric texture & scroll indicators -->
+  <div class="grain" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainFilter)"/></svg>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    <p>Complimentary shipping on orders over $150 <span class="announcement-sep">·</span> Use <strong>SUNRISE10</strong> for 10% off your first order</p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+
+      <a href="#top" class="brand" aria-label="Shorouk home">
+        <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true">
+          <path d="M4 20h32" />
+          <path d="M10 20a10 10 0 0 1 20 0" />
+          <path d="M20 3v3M9.5 7.5l2.1 2.1M30.5 7.5l-2.1 2.1" />
+        </svg>
+        <span>SHOROUK</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="nav-item nav-item--mega">
+          <a href="#collections">Collections <span class="nav-caret" aria-hidden="true">⌄</span></a>
+          <div class="mega-menu" aria-label="Collection previews">
+            <a href="#new-arrivals" data-filter="women" class="mega-card">
+              <img src="assets/images/category-women.jpg" alt="" loading="lazy" />
+              <span>Women <em>24 pieces →</em></span>
+            </a>
+            <a href="#new-arrivals" data-filter="men" class="mega-card">
+              <img src="assets/images/category-men.jpg" alt="" loading="lazy" />
+              <span>Men <em>16 pieces →</em></span>
+            </a>
+            <a href="#new-arrivals" data-filter="accessories" class="mega-card">
+              <img src="assets/images/category-bags.jpg" alt="" loading="lazy" />
+              <span>Accessories <em>08 pieces →</em></span>
+            </a>
+          </div>
+        </div>
+        <a href="#new-arrivals">New Arrivals</a>
+        <a href="#story">Our Story</a>
+        <a href="#lookbook">Lookbook</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </button>
+        <button class="icon-btn wishlist-link" id="wishlistToggle" aria-label="View wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg>
+          <span class="count-dot" id="wishlistCount" hidden>0</span>
+        </button>
+        <button class="icon-btn cart-link" id="cartToggle" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="count-dot" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy-inner">
+          <span class="eyebrow hero-stagger" style="--i:0">Spring / Summer 2026</span>
+          <h1 class="hero-title" aria-label="Dressed in the first light of day.">
+            <span class="hero-line"><span class="word" style="--i:1">Dressed</span> <span class="word" style="--i:2">in</span> <span class="word" style="--i:3">the</span></span>
+            <span class="hero-line"><em class="word" style="--i:4">first</em> <em class="word" style="--i:5">light</em></span>
+            <span class="hero-line"><span class="word" style="--i:6">of</span> <span class="word" style="--i:7">day.</span></span>
+          </h1>
+          <p class="hero-stagger" style="--i:8">Quietly considered clothing cut from natural fibers. Timeless silhouettes made to move with you, from sunrise to the last golden hour.</p>
+          <div class="hero-actions hero-stagger" style="--i:9">
+            <a href="#new-arrivals" class="btn btn-primary" data-magnetic>Shop the Collection <span aria-hidden="true">→</span></a>
+            <a href="#lookbook" class="btn btn-text">Explore Lookbook</a>
+          </div>
+          <div class="hero-meta hero-stagger" style="--i:10">
+            <div><strong>100%</strong><span>Natural fabrics</span></div>
+            <div><strong>48</strong><span>New pieces</span></div>
+            <div><strong>4.9★</strong><span>From 2,400+ reviews</span></div>
+          </div>
+        </div>
+        <svg class="hero-sun" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="160" />
+          <circle cx="200" cy="200" r="120" />
+          <circle cx="200" cy="200" r="80" />
+        </svg>
+      </div>
+      <div class="hero-media">
+        <img src="assets/images/hero.jpg" alt="Model in a modern tailored outfit walking in warm sunlight" fetchpriority="high" data-parallax="0.12" />
+        <div class="hero-tag glass-panel">
+          <span class="hero-tag-label">The Sunrise Edit</span>
+          <strong>Effortless by design</strong>
+        </div>
+        <span class="hero-vertical">SHOROUK — SS / 26</span>
+      </div>
+    </section>
+
+    <!-- Value strip -->
+    <section class="benefits" aria-label="Our promises">
+      <div class="container benefits-grid">
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div><strong>Free shipping</strong><span>On orders over $150</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-12a8 8 0 0 1 16 0c0 5-3 9-8 12Z"/><path d="M12 9v6M9 12h6"/></svg>
+          <div><strong>Conscious fibers</strong><span>Linen, cotton &amp; Tencel™</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 17v-5h5"/></svg>
+          <div><strong>Easy returns</strong><span>30 days, no questions</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><strong>Made to last</strong><span>Small-batch craftsmanship</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Curated for you</span>
+            <h2>The Essentials, <em>Reimagined</em></h2>
+          </div>
+          <p>Three collections shaped around the rhythm of everyday life — breathable, versatile, and made to be lived in.</p>
+        </div>
+
+        <div class="collections-grid">
+          <a href="#new-arrivals" class="collection-card reveal" data-filter="women">
+            <img src="assets/images/category-women.jpg" alt="Womenswear editorial portrait" loading="lazy" />
+            <div class="collection-overlay">
+              <span class="collection-count">24 pieces</span>
+              <h3>Women</h3>
+              <span class="collection-link">Explore <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a href="#new-arrivals" class="collection-card reveal" data-filter="men">
+            <img src="assets/images/category-men.jpg" alt="Model wearing a linen suit" loading="lazy" />
+            <div class="collection-overlay">
+              <span class="collection-count">16 pieces</span>
+              <h3>Men</h3>
+              <span class="collection-link">Explore <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a href="#new-arrivals" class="collection-card reveal" data-filter="accessories">
+            <img src="assets/images/category-bags.jpg" alt="Brown leather handbag" loading="lazy" />
+            <div class="collection-overlay">
+              <span class="collection-count">08 pieces</span>
+              <h3>Accessories</h3>
+              <span class="collection-link">Explore <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- New arrivals -->
+    <section class="section section-tinted" id="new-arrivals">
+      <div class="container">
+        <div class="section-head section-head-inline reveal">
+          <div>
+            <span class="eyebrow">Just landed</span>
+            <h2>New <em>Arrivals</em></h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter products">
+            <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab" data-filter="women" role="tab" aria-selected="false">Women</button>
+            <button class="filter-tab" data-filter="men" role="tab" aria-selected="false">Men</button>
+            <button class="filter-tab" data-filter="accessories" role="tab" aria-selected="false">Accessories</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card reveal" data-category="women" data-id="aurora-dress" data-name="Aurora Linen Dress" data-price="149">
+            <div class="product-media">
+              <img src="assets/images/product-dress.jpg" alt="Woman wearing a gray linen dress in natural light" loading="lazy" />
+              <span class="product-badge">Bestseller</span>
+              <button class="wish-btn" aria-label="Save Aurora Linen Dress to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="aurora-dress">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Aurora Linen Dress</h3><span class="product-sub">100% European linen</span></div>
+              <span class="price">$149</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-stone is-selected"></span><span class="swatch swatch-clay"></span><span class="swatch swatch-ink"></span></div>
+          </article>
+
+          <article class="product-card reveal" data-category="women" data-id="solstice-shirt" data-name="Solstice Linen Shirt" data-price="89">
+            <div class="product-media">
+              <img src="assets/images/product-shirt.jpg" alt="Beige linen shirt hanging in a minimalist studio" loading="lazy" />
+              <button class="wish-btn" aria-label="Save Solstice Linen Shirt to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="solstice-shirt">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Solstice Linen Shirt</h3><span class="product-sub">Relaxed tailored fit</span></div>
+              <span class="price">$89</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-sand is-selected"></span><span class="swatch swatch-ivory"></span><span class="swatch swatch-clay"></span></div>
+          </article>
+
+          <article class="product-card reveal" data-category="women" data-id="dune-midi" data-name="Dune Midi Dress" data-price="129">
+            <div class="product-media">
+              <img src="assets/images/product-midi.jpg" alt="Beige midi dress on a hanger surrounded by greenery" loading="lazy" />
+              <span class="product-badge">New</span>
+              <button class="wish-btn" aria-label="Save Dune Midi Dress to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="dune-midi">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Dune Midi Dress</h3><span class="product-sub">Soft drape, side pockets</span></div>
+              <span class="price">$129</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-sand is-selected"></span><span class="swatch swatch-ink"></span></div>
+          </article>
+
+          <article class="product-card reveal" data-category="accessories" data-id="noor-tote" data-name="Noor Leather Tote" data-price="189">
+            <div class="product-media">
+              <img src="assets/images/product-tote.jpg" alt="Textured brown leather handbag" loading="lazy" />
+              <span class="product-badge">Limited</span>
+              <button class="wish-btn" aria-label="Save Noor Leather Tote to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="noor-tote">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Noor Leather Tote</h3><span class="product-sub">Vegetable-tanned leather</span></div>
+              <span class="price">$189</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-clay is-selected"></span><span class="swatch swatch-ink"></span></div>
+          </article>
+
+          <article class="product-card reveal" data-category="men" data-id="sahara-jacket" data-name="Sahara Tailored Jacket" data-price="210">
+            <div class="product-media">
+              <img src="assets/images/product-jacket.jpg" alt="Tailored linen jackets hanging in a boutique" loading="lazy" />
+              <button class="wish-btn" aria-label="Save Sahara Tailored Jacket to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="sahara-jacket">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Sahara Tailored Jacket</h3><span class="product-sub">Unlined linen blend</span></div>
+              <span class="price">$210</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-stone is-selected"></span><span class="swatch swatch-ink"></span></div>
+          </article>
+
+          <article class="product-card reveal" data-category="men" data-id="dawn-tee" data-name="Dawn Essential Tee" data-price="55">
+            <div class="product-media">
+              <img src="assets/images/product-tee.jpg" alt="Minimal white cotton t-shirt in natural light" loading="lazy" />
+              <button class="wish-btn" aria-label="Save Dawn Essential Tee to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10a4.3 4.3 0 0 1 7.5-2.8A4.3 4.3 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10Z"/></svg></button>
+              <button class="quick-add" data-add="dawn-tee">Quick Add <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-info">
+              <div><h3>Dawn Essential Tee</h3><span class="product-sub">Organic heavyweight cotton</span></div>
+              <span class="price">$55</span>
+            </div>
+            <div class="swatches" aria-label="Available colors"><span class="swatch swatch-ivory is-selected"></span><span class="swatch swatch-stone"></span><span class="swatch swatch-ink"></span></div>
+          </article>
+        </div>
+        <p class="empty-state" id="emptyState" hidden>No pieces in this collection yet — try another filter.</p>
+      </div>
+    </section>
+
+    <!-- Brand story -->
+    <section class="section story" id="story">
+      <div class="container story-grid">
+        <div class="story-media reveal">
+          <img class="story-main" src="assets/images/story.jpg" alt="Woman choosing a dress from a sunlit wardrobe" loading="lazy" />
+          <img class="story-inset" src="assets/images/story-detail.jpg" alt="Close detail of a flowing dress" loading="lazy" data-parallax="-0.08" />
+          <span class="story-caption">Atelier notes — Cairo &amp; Copenhagen</span>
+        </div>
+        <div class="story-copy reveal">
+          <span class="eyebrow">The Shorouk Story</span>
+          <h2>Born from the<br /><em>first light</em></h2>
+          <p>Shorouk means sunrise. It is a reminder that every morning offers a chance to begin again — to choose what feels good, wears well, and lasts beyond a single season.</p>
+          <p>We work with small family-run mills, natural dyes, and unhurried tailoring. Fewer pieces, made with more care. Clothes that soften with time rather than fade.</p>
+          <div class="story-stats">
+            <div><strong>2,400+</strong><span>Happy wardrobes</span></div>
+            <div><strong>92%</strong><span>Natural &amp; recycled fibers</span></div>
+            <div><strong>30 days</strong><span>Easy returns</span></div>
+          </div>
+          <a href="#lookbook" class="btn btn-primary" data-magnetic>Discover the Lookbook <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-driven horizontal lookbook journey -->
+    <section class="lookbook-rail" id="lookbook" aria-label="SS / 26 Lookbook">
+      <div class="rail-sticky">
+        <div class="container rail-head">
+          <div>
+            <span class="eyebrow">The SS / 26 Lookbook</span>
+            <h2>Frames from <em>the morning</em></h2>
+          </div>
+          <div class="rail-meter" aria-hidden="true"><span id="railProgress"></span></div>
+        </div>
+        <div class="rail-track" id="railTrack">
+          <figure class="rail-card"><img src="assets/images/lookbook.jpg" alt="Fashion editorial in a retro outfit" loading="lazy" /><figcaption><span>01</span><strong>First Light</strong><em>Retro tailoring</em></figcaption></figure>
+          <figure class="rail-card"><img src="assets/images/category-women.jpg" alt="Elegant womenswear portrait" loading="lazy" /><figcaption><span>02</span><strong>Soft Structure</strong><em>Womenswear</em></figcaption></figure>
+          <figure class="rail-card"><img src="assets/images/category-men.jpg" alt="Model in a linen suit" loading="lazy" /><figcaption><span>03</span><strong>Linen Ease</strong><em>Menswear</em></figcaption></figure>
+          <figure class="rail-card"><img src="assets/images/product-tote.jpg" alt="Brown leather handbag" loading="lazy" /><figcaption><span>04</span><strong>Tactile Details</strong><em>Vegetable-tanned leather</em></figcaption></figure>
+          <figure class="rail-card"><img src="assets/images/story-detail.jpg" alt="Detail of a flowing dress" loading="lazy" /><figcaption><span>05</span><strong>Golden Hour</strong><em>The drape study</em></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaign -->
+    <section class="campaign" id="campaign">
+      <img src="assets/images/lookbook.jpg" alt="Editorial fashion portrait in a retro outfit" loading="lazy" data-parallax="0.14" />
+      <div class="campaign-shade"></div>
+      <div class="campaign-content reveal">
+        <span class="eyebrow eyebrow-light">The SS / 26 Campaign</span>
+        <h2>Slow fashion,<br /><em>made for golden hours.</em></h2>
+        <p>Photographed in warm morning light. Styled with less, worn with ease.</p>
+        <a href="#new-arrivals" class="btn btn-light" data-magnetic>Shop the Edit <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="campaign-corner">01 / 04 — Sunrise Study</span>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <span class="eyebrow">Loved by our community</span>
+          <h2>Words from <em>our wardrobes</em></h2>
+        </div>
+        <div class="testimonials-grid">
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“The linen dress is the piece I reach for every single morning. Beautiful weight, impeccable stitching, and it only gets softer.”</p>
+            <footer><strong>Nadia R.</strong><span>Cairo, Egypt</span></footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Finally, essentials that feel considered rather than basic. The Sahara jacket works from office to dinner without a second thought.”</p>
+            <footer><strong>Karim M.</strong><span>Amman, Jordan</span></footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Packaging, fabric, fit — everything felt thoughtful. You can tell a real person cared about every detail.”</p>
+            <footer><strong>Sara L.</strong><span>London, UK</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container newsletter-inner reveal">
+        <div class="newsletter-copy">
+          <span class="eyebrow">The Morning List</span>
+          <h2>First light, <em>first to know.</em></h2>
+          <p>Join our list for new drops, atelier stories, and 10% off your first order.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="Your email address" autocomplete="email" required />
+          <button type="submit" class="btn btn-primary" data-magnetic>Subscribe <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="newsletterNote">No noise, just good things. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 20h32"/><path d="M10 20a10 10 0 0 1 20 0"/><path d="M20 3v3M9.5 7.5l2.1 2.1M30.5 7.5l-2.1 2.1"/></svg>
+          <span>SHOROUK</span>
+        </a>
+        <p>Timeless clothing inspired by the first light of day. Made slowly, worn often.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Pinterest">PI</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <a href="#collections">Women</a>
+        <a href="#collections">Men</a>
+        <a href="#collections">Accessories</a>
+        <a href="#new-arrivals">New Arrivals</a>
+      </div>
+      <div class="footer-col">
+        <h3>Help</h3>
+        <a href="#">Shipping &amp; Delivery</a>
+        <a href="#">Returns &amp; Exchanges</a>
+        <a href="#">Size Guide</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h3>About</h3>
+        <a href="#story">Our Story</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Journal</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Shorouk Studio. All rights reserved.</span>
+      <span>Privacy · Terms · Accessibility</span>
+    </div>
+  </footer>
+
+  <!-- Mobile nav drawer -->
+  <div class="drawer-backdrop" id="navBackdrop" hidden></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="brand">SHOROUK</span>
+      <button class="icon-btn" id="navClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <nav class="nav-drawer-links">
+      <a href="#collections">Collections</a>
+      <a href="#new-arrivals">New Arrivals</a>
+      <a href="#story">Our Story</a>
+      <a href="#lookbook">Lookbook</a>
+    </nav>
+    <p class="nav-drawer-note">Complimentary shipping on orders over $150</p>
+  </aside>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your Bag <span id="cartTitleCount">(0)</span></h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="shipping-progress">
+      <p id="shippingText">Add $150 more for complimentary shipping</p>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Checkout <span aria-hidden="true">→</span></button>
+    </div>
+  </aside>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input type="search" id="searchInput" placeholder="Search linen, dress, tote..." autocomplete="off" />
+        <button class="icon-btn" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
